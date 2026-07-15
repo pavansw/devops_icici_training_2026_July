@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun Zone 🎉</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    transition:0.6s;
+}
+
+.container{
+    text-align:center;
+    color:white;
+    z-index:2;
+}
+
+h1{
+    font-size:4rem;
+    margin-bottom:20px;
+    animation:bounce 1s infinite alternate;
+}
+
+p{
+    font-size:1.3rem;
+    margin-bottom:25px;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:1rem;
+    cursor:pointer;
+    background:white;
+    color:#333;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#message{
+    margin-top:25px;
+    font-size:1.4rem;
+    font-weight:bold;
+}
+
+.emoji{
+    position:absolute;
+    font-size:2rem;
+    animation:float linear infinite;
+    user-select:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+@keyframes bounce{
+    from{transform:translateY(0);}
+    to{transform:translateY(-12px);}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>🎉 Fun Zone 🎉</h1>
+    <p>Click the button for some random happiness!</p>
+
+    <button onclick="surprise()">Surprise Me 🚀</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+
+const messages = [
+"🌈 Today is your lucky day!",
+"🍕 Free pizza... in your imagination!",
+"🚀 You're officially awesome!",
+"😎 Keep coding. You're getting better!",
+"🎵 Dance like nobody's watching!",
+"😂 You just unlocked +10 Happiness!",
+"💻 Hello, Future Software Engineer!",
+"🔥 You're on fire!"
+];
+
+const colors = [
+"linear-gradient(135deg,#ff6a00,#ee0979)",
+"linear-gradient(135deg,#00c6ff,#0072ff)",
+"linear-gradient(135deg,#43cea2,#185a9d)",
+"linear-gradient(135deg,#fc4a1a,#f7b733)",
+"linear-gradient(135deg,#8e2de2,#4a00e0)",
+"linear-gradient(135deg,#11998e,#38ef7d)"
+];
+
+function surprise(){
+
+    const msg = messages[Math.floor(Math.random()*messages.length)];
+    document.getElementById("message").innerHTML = msg;
+
+    document.body.style.background =
+        colors[Math.floor(Math.random()*colors.length)];
+
+    createConfetti();
+}
+
+function createConfetti(){
+
+    const emojis = ["🎉","✨","🎈","💖","🌟","🎊","🍕","😎","🚀","😂"];
+
+    for(let i=0;i<30;i++){
+
+        const e = document.createElement("div");
+        e.className="emoji";
+        e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+        e.style.left=Math.random()*100+"vw";
+        e.style.animationDuration=(3+Math.random()*4)+"s";
+        e.style.fontSize=(20+Math.random()*25)+"px";
+
+        document.body.appendChild(e);
+
+        setTimeout(()=>{
+            e.remove();
+        },7000);
+    }
+}
+
+</script>
+
+</body>
+</html>
